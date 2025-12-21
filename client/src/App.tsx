@@ -5,12 +5,19 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 
+// Import pages
+import Home from "@/pages/Home";
+import Customers from "@/pages/Customers";
+import Transactions from "@/pages/Transactions";
+import NewTransaction from "@/pages/NewTransaction";
+
 function Router() {
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      <Route path="/" component={Home} />
+      <Route path="/customers" component={Customers} />
+      <Route path="/transactions" component={Transactions} />
+      <Route path="/transactions/new" component={NewTransaction} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -21,7 +28,9 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        <Router />
+        <div dir="rtl" className="font-sans antialiased text-gray-900 bg-background min-h-screen">
+          <Router />
+        </div>
       </TooltipProvider>
     </QueryClientProvider>
   );
