@@ -3,6 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { AddCustomerDialog } from "@/components/AddCustomerDialog";
 import { Search, Wallet, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -48,7 +49,15 @@ export default function Customers() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <AddCustomerDialog />
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0 }}
+            >
+              <div className="h-full">
+                <AddCustomerDialog />
+              </div>
+            </motion.div>
             
             {filteredCustomers?.map((customer, index) => (
               <motion.div
