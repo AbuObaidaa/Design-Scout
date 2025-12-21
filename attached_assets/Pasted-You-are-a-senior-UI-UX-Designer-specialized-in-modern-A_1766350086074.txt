@@ -1,0 +1,76 @@
+You are a senior UI/UX Designer specialized in modern Arabic SaaS dashboards.
+
+Design a clean, modern, minimal Arabic (RTL) SaaS web dashboard for a financial management system.
+
+Design language:
+- Soft modern SaaS style
+- Light background with subtle grid pattern
+- Rounded cards (12–16px border radius)
+- Smooth shadows and depth
+- Professional fintech look
+- Arabic typography (modern, readable, bold headings)
+- Primary color: Gradient purple / indigo
+- Secondary colors: soft gray, white, light green, light red
+- Minimal icons (outline style)
+
+Layout:
+- Top navigation bar (RTL):
+  - Logo on the right
+  - Menu items: الرئيسية، العملاء، المدفوعات
+  - Primary action buttons: "إضافة عملية" and "إضافة عميل"
+- Responsive desktop-first design
+
+Pages to design:
+
+1️⃣ Home Dashboard:
+- Welcome hero section with large Arabic headline
+- Statistics cards:
+  - إجمالي العملاء
+  - الرصيد الحالي
+  - مدفوعات داخلة
+  - مدفوعات خارجة
+- One card contains a simple bar chart
+- Call-to-action buttons: إضافة عميل، إضافة عملية
+
+2️⃣ Customers List Page:
+- Grid of customer cards
+- Each card includes:
+  - Customer name
+  - Payment status badges (مدفوع له / مدفوع منه)
+  - Total balance (EGP)
+  - Number of transactions
+  - Last transaction amount
+  - Action buttons: تفاصيل العمليات, عملية جديدة
+- Search input and filter dropdown
+
+3️⃣ Payments History Page:
+- Cards layout for each transaction
+- Each card shows:
+  - Customer name
+  - Amount (EGP)
+  - Date
+  - Status badge
+  - Button to view transaction description
+
+4️⃣ Add New Transaction Page:
+- Centered form card
+- Fields:
+  - Select customer (with search)
+  - Amount
+  - Currency (EGP)
+  - Date picker
+  - Transaction type (مدفوع له / مدفوع منه)
+  - Description textarea
+- Primary submit button (Save)
+
+UX Details:
+- Clear hierarchy
+- Strong visual contrast for numbers
+- Status badges with color meaning
+- Large buttons and friendly spacing
+- Arabic RTL alignment everywhere
+
+Output:
+- High-fidelity UI design
+- SaaS dashboard style
+- Professional, clean, production-ready layout
