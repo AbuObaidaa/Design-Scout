@@ -99,9 +99,9 @@ export default function Customers() {
                     </span>
                   </div>
 
-                  <Link href={`/transactions?customerId=${customer.id}`}>
+                  <Link href={`/customers?id=${customer.id}`}>
                     <Button variant="ghost" className="w-full justify-between hover:bg-primary/5 hover:text-primary group-hover:translate-x-1 transition-transform">
-                      <span>عرض سجل العمليات</span>
+                      <span>عرض التفاصيل</span>
                       <ArrowRight className="w-4 h-4" />
                     </Button>
                   </Link>

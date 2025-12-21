@@ -9,7 +9,7 @@ export function Navbar() {
   const navItems = [
     { href: "/", label: "الرئيسية", icon: LayoutDashboard },
     { href: "/customers", label: "العملاء", icon: Users },
-    { href: "/transactions", label: "المدفوعات", icon: ArrowRightLeft },
+    { href: "/transactions", label: "سجل المدفوعات", icon: ArrowRightLeft },
   ];
 
   return (

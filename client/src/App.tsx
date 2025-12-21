@@ -10,12 +10,14 @@ import Home from "@/pages/Home";
 import Customers from "@/pages/Customers";
 import Transactions from "@/pages/Transactions";
 import NewTransaction from "@/pages/NewTransaction";
+import CustomerDetails from "@/pages/CustomerDetails";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/customers" component={Customers} />
+      <Route path="/customers/:id" component={CustomerDetails} />
       <Route path="/transactions" component={Transactions} />
       <Route path="/transactions/new" component={NewTransaction} />
       <Route component={NotFound} />
