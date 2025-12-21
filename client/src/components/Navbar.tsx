@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, Users, ArrowRightLeft, Plus } from "lucide-react";
+import { LayoutDashboard, Users, ArrowRightLeft, Plus, BarChart3, Bell, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -10,6 +10,9 @@ export function Navbar() {
     { href: "/", label: "الرئيسية", icon: LayoutDashboard },
     { href: "/customers", label: "العملاء", icon: Users },
     { href: "/transactions", label: "سجل المدفوعات", icon: ArrowRightLeft },
+    { href: "/reports", label: "التقارير", icon: BarChart3 },
+    { href: "/alerts", label: "التنبيهات", icon: Bell },
+    { href: "/settings", label: "الإعدادات", icon: Settings },
   ];
 
   return (
@@ -29,14 +32,14 @@ export function Navbar() {
           </div>
 
           {/* Navigation Links */}
-          <div className="hidden md:flex items-center space-x-1 space-x-reverse bg-gray-50/80 p-1.5 rounded-2xl border border-gray-100">
-            {navItems.map((item) => {
+          <div className="hidden lg:flex items-center space-x-1 space-x-reverse bg-gray-50/80 p-1.5 rounded-2xl border border-gray-100">
+            {navItems.slice(0, 4).map((item) => {
               const isActive = location === item.href;
               const Icon = item.icon;
               return (
                 <Link key={item.href} href={item.href}>
                   <div className={cn(
-                    "flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer select-none",
+                    "flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium transition-all duration-200 cursor-pointer select-none",
                     isActive 
                       ? "bg-white text-primary shadow-sm ring-1 ring-black/5" 
                       : "text-gray-500 hover:text-gray-900 hover:bg-gray-100/50"
@@ -50,11 +53,25 @@ export function Navbar() {
           </div>
 
           {/* Action Button */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 lg:gap-3">
+            {/* More Menu for small screens */}
+            <div className="lg:hidden flex items-center space-x-1 space-x-reverse">
+              {navItems.slice(3).map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link key={item.href} href={item.href}>
+                    <div className="p-2.5 hover:bg-gray-100 rounded-lg transition-colors">
+                      <Icon className="w-5 h-5 text-gray-500 hover:text-primary" />
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+
             <Link href="/transactions/new">
-              <Button className="bg-primary hover:bg-primary/90 text-white rounded-xl px-5 h-11 shadow-lg shadow-primary/20 hover:shadow-primary/30 hover:-translate-y-0.5 transition-all duration-200">
-                <Plus className="w-5 h-5 ml-2" />
-                عملية جديدة
+              <Button className="bg-primary hover:bg-primary/90 text-white rounded-xl px-3 lg:px-5 h-11 shadow-lg shadow-primary/20 hover:shadow-primary/30 hover:-translate-y-0.5 transition-all duration-200 text-sm">
+                <Plus className="w-5 h-5 ml-1 lg:ml-2" />
+                <span className="hidden sm:inline">عملية جديدة</span>
               </Button>
             </Link>
           </div>
